@@ -8,6 +8,10 @@ plain CUDA baseline, profiling guides three rounds of GPU optimization. The
 goal is to reduce training time while preserving numerical correctness and
 classification performance, rather than changing the model or learning rule.
 
+**[Read the project report (PDF)](docs/FNN_Classification_Report.pdf)** for the
+network equations, hardware configuration, profiling evidence, optimization
+comparisons and checkpoint experiment.
+
 ## How the FNN works
 
 The network learns from labeled examples: each image comes with its correct
@@ -42,6 +46,9 @@ main targets for CUDA parallelism in this project.
 
 All comparisons use FP32, SGD with learning rate 0.01, batch size 32 and seed
 39, with 48,000 training, 12,000 validation and 10,000 test images.
+The experiments ran on a Jetson Orin Nano with compute capability 8.7
+(`sm_87`). Each formal run uses a fixed budget of 20 epochs; the accuracy
+thresholds below are measurements, not early-stopping conditions.
 
 | Version | Time to 95% validation accuracy (s) |
 |---|---:|
@@ -57,13 +64,19 @@ export are excluded. CPU and baseline each have one run; Opt1–3 each have
 three same-seed timing repeats. These measurements are separate from train-only
 GPU event timings and do not measure variation across random seeds.
 
+Across all 20 epochs, CPU takes 580.216 s and final Opt3 averages 13.564 s,
+about 42.8 times faster for this timing scope. The four CUDA versions retain
+the same recorded classification results; CPU and CUDA are numerically close,
+with correctness assessed using absolute and relative tolerances.
+
 ![Five-version validation accuracy versus cumulative wall time, logarithmic time axis](results/time_accuracy/figures/validation_accuracy_vs_time_log.png)
 
 See the [detailed results](results/time_accuracy/README.md) for
 threshold calculations, other figures and measurement limitations.
 
-A separate incremental experiment loads an existing checkpoint and continues
-training on 8,000 images that were not used in the initial training stage.
+A separate incremental experiment trains on 40,000 images for ten epochs,
+then loads the checkpoint in a new process and trains for five epochs on
+8,000 previously unused images.
 Validation accuracy rises from 94.4917% to 94.8250%; this demonstrates continued
 learning, not a fourth CUDA optimization or superiority over training from
 scratch.
@@ -78,7 +91,7 @@ scratch.
 - `incremental/`: checkpoint loading, saving and continued training.
 - `scripts/`: dataset preparation, experiments and analysis.
 - `results/`: retained measurements and figures.
-- `docs/`: technical guides and supporting documentation.
+- `docs/`: the project report and technical usage guide.
 
 ## Quick start
 
