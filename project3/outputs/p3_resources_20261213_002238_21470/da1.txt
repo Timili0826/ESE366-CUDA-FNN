@@ -1,0 +1,99 @@
+[21636] fnn_cuda_opt3@127.0.0.1
+  void matmul_tiled<16>(const float *, const float *, float *, int, int, int, bool, bool) (8, 2, 1)x(16, 16, 1), Context 1, Stream 7, Device 0, CC 8.7
+    Section: GPU Speed Of Light Throughput
+    ----------------------- ----------- ------------
+    Metric Name             Metric Unit Metric Value
+    ----------------------- ----------- ------------
+    SM Frequency                    Mhz       304.55
+    Elapsed Cycles                cycle       12,981
+    Memory Throughput                 %        23.72
+    Duration                         us        42.62
+    L1/TEX Cache Throughput           %        29.25
+    L2 Cache Throughput               %         6.69
+    SM Active Cycles              cycle     9,135.12
+    Compute (SM) Throughput           %        25.36
+    ----------------------- ----------- ------------
+
+    OPT   This kernel grid is too small to fill the available resources on this device, resulting in only 0.3 full      
+          waves across all SMs. Look at Launch Statistics for more details.                                             
+
+    Section: Memory Workload Analysis
+    --------------------------- ----------- ------------
+    Metric Name                 Metric Unit Metric Value
+    --------------------------- ----------- ------------
+    Mem Busy                              %        23.72
+    Max Bandwidth                         %        20.88
+    L1/TEX Hit Rate                       %        22.22
+    L2 Compression Success Rate           %            0
+    L2 Compression Ratio                               0
+    L2 Hit Rate                           %        63.24
+    Mem Pipes Busy                        %        20.88
+    --------------------------- ----------- ------------
+
+    Section: Memory Workload Analysis Tables
+    OPT   Est. Speedup: 14.62%                                                                                          
+          The memory access pattern for shared stores might not be optimal and causes on average a 2.0 - way bank       
+          conflict across all 1024 shared store requests.This results in 1024 bank conflicts,  which represent 50.00%   
+          of the overall 2048 wavefronts for shared stores. Check the Source Counters section for uncoalesced shared    
+          stores.                                                                                                       
+
+    Section: Scheduler Statistics
+    ---------------------------- ----------- ------------
+    Metric Name                  Metric Unit Metric Value
+    ---------------------------- ----------- ------------
+    One or More Eligible                   %        31.35
+    Issued Warp Per Scheduler                        0.31
+    No Eligible                            %        68.65
+    Active Warps Per Scheduler          warp         3.98
+    Eligible Warps Per Scheduler        warp         0.45
+    ---------------------------- ----------- ------------
+
+    OPT   Est. Local Speedup: 68.65%                                                                                    
+          Every scheduler is capable of issuing one instruction per cycle, but for this kernel each scheduler only      
+          issues an instruction every 3.2 cycles. This might leave hardware resources underutilized and may lead to     
+          less optimal performance. Out of the maximum of 12 warps per scheduler, this kernel allocates an average of   
+          3.98 active warps per scheduler, but only an average of 0.45 warps were eligible per cycle. Eligible warps    
+          are the subset of active warps that are ready to issue their next instruction. Every cycle with no eligible   
+          warp results in no instruction being issued and the issue slot remains unused. To increase the number of      
+          eligible warps, reduce the time the active warps are stalled by inspecting the top stall reasons on the Warp  
+          State Statistics and Source Counters sections.                                                                
+
+    Section: Launch Statistics
+    -------------------------------- --------------- ---------------
+    Metric Name                          Metric Unit    Metric Value
+    -------------------------------- --------------- ---------------
+    Block Size                                                   256
+    Function Cache Configuration                     CachePreferNone
+    Grid Size                                                     16
+    Registers Per Thread             register/thread              28
+    Shared Memory Configuration Size           Kbyte           32.77
+    Driver Shared Memory Per Block       Kbyte/block            1.02
+    Dynamic Shared Memory Per Block       byte/block               0
+    Static Shared Memory Per Block       Kbyte/block            2.18
+    # SMs                                         SM               8
+    Threads                                   thread           4,096
+    Uses Green Context                                             0
+    Waves Per SM                                                0.33
+    -------------------------------- --------------- ---------------
+
+    Section: Occupancy
+    ------------------------------- ----------- ------------
+    Metric Name                     Metric Unit Metric Value
+    ------------------------------- ----------- ------------
+    Block Limit SM                        block           16
+    Block Limit Registers                 block            8
+    Block Limit Shared Mem                block           10
+    Block Limit Warps                     block            6
+    Theoretical Active Warps per SM        warp           48
+    Theoretical Occupancy                     %          100
+    Achieved Occupancy                        %        33.15
+    Achieved Active Warps Per SM           warp        15.91
+    ------------------------------- ----------- ------------
+
+    OPT   Est. Speedup: 66.85%                                                                                          
+          The difference between calculated theoretical (100.0%) and measured achieved occupancy (33.2%) can be the     
+          result of warp scheduling overheads or workload imbalances during the kernel execution. Load imbalances can   
+          occur between warps within a block as well as across blocks of the same kernel. See the CUDA Best Practices   
+          Guide (https://docs.nvidia.com/cuda/cuda-c-best-practices-guide/index.html#occupancy) for more details on     
+          optimizing occupancy.                                                                                         
+

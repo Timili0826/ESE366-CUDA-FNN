@@ -1,0 +1,93 @@
+make: Entering directory '/home/cad28107/ESE366/project2/fnn_layout_check_20261111_224931/cuda_00_baseline'
+./fnn_cuda --check
+GPU: Orin | CC 8.7 | SMs 8
+Check widths=7 5 4 3 capacity=8 actual_batch=7
+  sample losses: PASS max_abs=2.38419e-07 max_error/tolerance=0.000250638 mismatches=0/7
+  dLoss/dLogits: PASS max_abs=5.96046e-08 max_error/tolerance=0.000236988 mismatches=0/21
+  layer 0 preactivation: PASS max_abs=1.19209e-07 max_error/tolerance=0.000707915 mismatches=0/35
+  layer 0 output: PASS max_abs=1.19209e-07 max_error/tolerance=0.000202548 mismatches=0/35
+  layer 0 dW: PASS max_abs=8.9407e-08 max_error/tolerance=0.000716846 mismatches=0/35
+  layer 0 db: PASS max_abs=1.19209e-07 max_error/tolerance=0.00039626 mismatches=0/5
+  layer 1 preactivation: PASS max_abs=1.19209e-07 max_error/tolerance=0.000516604 mismatches=0/28
+  layer 1 output: PASS max_abs=1.19209e-07 max_error/tolerance=0.000516604 mismatches=0/28
+  layer 1 dW: PASS max_abs=2.38419e-07 max_error/tolerance=0.000306737 mismatches=0/20
+  layer 1 db: PASS max_abs=0 max_error/tolerance=0 mismatches=0/4
+  layer 2 preactivation: PASS max_abs=2.38419e-07 max_error/tolerance=0.000437287 mismatches=0/21
+  layer 2 output: PASS max_abs=2.38419e-07 max_error/tolerance=0.000437287 mismatches=0/21
+  layer 2 dW: PASS max_abs=1.78814e-07 max_error/tolerance=0.00144921 mismatches=0/12
+  layer 2 db: PASS max_abs=1.19209e-07 max_error/tolerance=0.000185736 mismatches=0/3
+  layer 0 updated W: PASS max_abs=0 max_error/tolerance=0 mismatches=0/35
+  layer 0 updated b: PASS max_abs=1.74623e-10 max_error/tolerance=5.74665e-06 mismatches=0/5
+  layer 1 updated W: PASS max_abs=0 max_error/tolerance=0 mismatches=0/20
+  layer 1 updated b: PASS max_abs=0 max_error/tolerance=0 mismatches=0/4
+  layer 2 updated W: PASS max_abs=0 max_error/tolerance=0 mismatches=0/12
+  layer 2 updated b: PASS max_abs=1.16415e-10 max_error/tolerance=3.77066e-06 mismatches=0/3
+  post-update logits: PASS max_abs=2.38419e-07 max_error/tolerance=0.000286394 mismatches=0/21
+Check widths=784 128 64 10 capacity=32 actual_batch=1
+  sample losses: PASS max_abs=0 max_error/tolerance=0 mismatches=0/1
+  dLoss/dLogits: PASS max_abs=2.98023e-08 max_error/tolerance=0.000449981 mismatches=0/10
+  layer 0 preactivation: PASS max_abs=5.96046e-07 max_error/tolerance=0.00418107 mismatches=0/128
+  layer 0 output: PASS max_abs=5.96046e-07 max_error/tolerance=0.00418107 mismatches=0/128
+  layer 0 dW: PASS max_abs=3.44589e-08 max_error/tolerance=0.00101682 mismatches=0/100352
+  layer 0 db: PASS max_abs=3.44589e-08 max_error/tolerance=0.00101682 mismatches=0/128
+  layer 1 preactivation: PASS max_abs=4.76837e-07 max_error/tolerance=0.00273356 mismatches=0/64
+  layer 1 output: PASS max_abs=4.17233e-07 max_error/tolerance=0.00273356 mismatches=0/64
+  layer 1 dW: PASS max_abs=1.63913e-07 max_error/tolerance=0.00170141 mismatches=0/8192
+  layer 1 db: PASS max_abs=2.98023e-08 max_error/tolerance=0.000219331 mismatches=0/64
+  layer 2 preactivation: PASS max_abs=4.76837e-07 max_error/tolerance=0.00212379 mismatches=0/10
+  layer 2 output: PASS max_abs=4.76837e-07 max_error/tolerance=0.00212379 mismatches=0/10
+  layer 2 dW: PASS max_abs=4.17233e-07 max_error/tolerance=0.00273509 mismatches=0/640
+  layer 2 db: PASS max_abs=2.98023e-08 max_error/tolerance=0.000449981 mismatches=0/10
+  layer 0 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000157024 mismatches=0/100352
+  layer 0 updated b: PASS max_abs=3.4197e-10 max_error/tolerance=1.13842e-05 mismatches=0/128
+  layer 1 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000144294 mismatches=0/8192
+  layer 1 updated b: PASS max_abs=4.65661e-10 max_error/tolerance=1.4986e-05 mismatches=0/64
+  layer 2 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000149215 mismatches=0/640
+  layer 2 updated b: PASS max_abs=4.65661e-10 max_error/tolerance=1.48627e-05 mismatches=0/10
+  post-update logits: PASS max_abs=2.38419e-07 max_error/tolerance=0.00530765 mismatches=0/10
+Check widths=784 128 64 10 capacity=32 actual_batch=7
+  sample losses: PASS max_abs=4.76837e-07 max_error/tolerance=0.00047114 mismatches=0/7
+  dLoss/dLogits: PASS max_abs=7.45058e-08 max_error/tolerance=0.000618135 mismatches=0/70
+  layer 0 preactivation: PASS max_abs=7.15256e-07 max_error/tolerance=0.00785068 mismatches=0/896
+  layer 0 output: PASS max_abs=5.96046e-07 max_error/tolerance=0.00767756 mismatches=0/896
+  layer 0 dW: PASS max_abs=8.9407e-08 max_error/tolerance=0.00189452 mismatches=0/100352
+  layer 0 db: PASS max_abs=8.9407e-08 max_error/tolerance=0.00139044 mismatches=0/128
+  layer 1 preactivation: PASS max_abs=5.36442e-07 max_error/tolerance=0.0147357 mismatches=0/448
+  layer 1 output: PASS max_abs=4.76837e-07 max_error/tolerance=0.0104735 mismatches=0/448
+  layer 1 dW: PASS max_abs=3.27826e-07 max_error/tolerance=0.0064812 mismatches=0/8192
+  layer 1 db: PASS max_abs=1.19209e-07 max_error/tolerance=0.00125636 mismatches=0/64
+  layer 2 preactivation: PASS max_abs=4.76837e-07 max_error/tolerance=0.00284301 mismatches=0/70
+  layer 2 output: PASS max_abs=4.76837e-07 max_error/tolerance=0.00284301 mismatches=0/70
+  layer 2 dW: PASS max_abs=5.96046e-07 max_error/tolerance=0.00891438 mismatches=0/640
+  layer 2 db: PASS max_abs=1.19209e-07 max_error/tolerance=0.000442487 mismatches=0/10
+  layer 0 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000160806 mismatches=0/100352
+  layer 0 updated b: PASS max_abs=1.45519e-10 max_error/tolerance=4.82222e-06 mismatches=0/128
+  layer 1 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000154429 mismatches=0/8192
+  layer 1 updated b: PASS max_abs=1.74623e-10 max_error/tolerance=5.74504e-06 mismatches=0/64
+  layer 2 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.0001498 mismatches=0/640
+  layer 2 updated b: PASS max_abs=2.32831e-10 max_error/tolerance=7.47599e-06 mismatches=0/10
+  post-update logits: PASS max_abs=4.99189e-07 max_error/tolerance=0.00804023 mismatches=0/70
+Check widths=784 128 64 10 capacity=32 actual_batch=32
+  sample losses: PASS max_abs=4.76837e-07 max_error/tolerance=0.00047114 mismatches=0/32
+  dLoss/dLogits: PASS max_abs=7.45058e-08 max_error/tolerance=0.000618135 mismatches=0/320
+  layer 0 preactivation: PASS max_abs=7.15256e-07 max_error/tolerance=0.009967 mismatches=0/4096
+  layer 0 output: PASS max_abs=7.15256e-07 max_error/tolerance=0.00791007 mismatches=0/4096
+  layer 0 dW: PASS max_abs=2.38419e-07 max_error/tolerance=0.00316308 mismatches=0/100352
+  layer 0 db: PASS max_abs=2.38419e-07 max_error/tolerance=0.00197637 mismatches=0/128
+  layer 1 preactivation: PASS max_abs=7.15256e-07 max_error/tolerance=0.0151001 mismatches=0/2048
+  layer 1 output: PASS max_abs=7.15256e-07 max_error/tolerance=0.0151001 mismatches=0/2048
+  layer 1 dW: PASS max_abs=1.90735e-06 max_error/tolerance=0.0137716 mismatches=0/8192
+  layer 1 db: PASS max_abs=2.38419e-07 max_error/tolerance=0.00152364 mismatches=0/64
+  layer 2 preactivation: PASS max_abs=4.76837e-07 max_error/tolerance=0.00808603 mismatches=0/320
+  layer 2 output: PASS max_abs=4.76837e-07 max_error/tolerance=0.00808603 mismatches=0/320
+  layer 2 dW: PASS max_abs=1.43051e-06 max_error/tolerance=0.0179567 mismatches=0/640
+  layer 2 db: PASS max_abs=4.76837e-07 max_error/tolerance=0.000981647 mismatches=0/10
+  layer 0 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000140691 mismatches=0/100352
+  layer 0 updated b: PASS max_abs=7.27596e-11 max_error/tolerance=2.41832e-06 mismatches=0/128
+  layer 1 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000132756 mismatches=0/8192
+  layer 1 updated b: PASS max_abs=8.73115e-11 max_error/tolerance=2.89466e-06 mismatches=0/64
+  layer 2 updated W: PASS max_abs=1.49012e-08 max_error/tolerance=0.000154347 mismatches=0/640
+  layer 2 updated b: PASS max_abs=1.16415e-10 max_error/tolerance=3.81856e-06 mismatches=0/10
+  post-update logits: PASS max_abs=7.15256e-07 max_error/tolerance=0.0133251 mismatches=0/320
+Overall CPU/GPU check: PASS
+make: Leaving directory '/home/cad28107/ESE366/project2/fnn_layout_check_20261111_224931/cuda_00_baseline'

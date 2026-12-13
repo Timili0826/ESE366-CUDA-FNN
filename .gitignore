@@ -10,10 +10,10 @@ __pycache__/
 *.a
 *.so
 *.dylib
-/cpu/fnn
-/cpu/fnn.exe
-/cuda_*/fnn_cuda
-/cuda_*/fnn_cuda_opt[123]
+/project2/cpu/fnn
+/project2/cpu/fnn.exe
+/project2/cuda_*/fnn_cuda
+/project2/cuda_*/fnn_cuda_opt[123]
 
 # Downloaded MNIST data (compressed and extracted)
 /data/mnist/
@@ -31,9 +31,9 @@ __pycache__/
 *.sqlite-journal
 
 # Incremental executable and local experiment outputs
-/incremental/fnn_incremental
-/incremental/fnn_incremental.exe
-/outputs/
+/project2/incremental/fnn_incremental
+/project2/incremental/fnn_incremental.exe
+/project2/outputs/
 
 # Local downloaded input packages and all model checkpoint payloads
 *.zip
@@ -42,8 +42,8 @@ __pycache__/
 *.tgz
 *.ckpt
 # Windows CUDA executables (Linux names are excluded above)
-/cuda_*/fnn_cuda.exe
-/cuda_*/fnn_cuda_opt[123].exe
+/project2/cuda_*/fnn_cuda.exe
+/project2/cuda_*/fnn_cuda_opt[123].exe
 # Superseded local preliminary figures, not the curated results/
 
 # MNIST directory or symlink, and exact raw IDX payload names anywhere

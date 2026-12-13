@@ -1,0 +1,45 @@
+  Gather: PASS max_abs=0 max_error/tolerance=0 mismatches=0/25120
+N1 Gather mean_us=6.4178
+  Forward L1: PASS max_abs=0 max_error/tolerance=0 mismatches=0/8192
+N2 Forward L1 mean_us=9749.67
+  Forward L2: PASS max_abs=0 max_error/tolerance=0 mismatches=0/4096
+N3 Forward L2 mean_us=324.152
+  Forward L3: PASS max_abs=0 max_error/tolerance=0 mismatches=0/640
+N4 Forward L3 mean_us=23.6358
+  Loss and output delta: PASS max_abs=2.38419e-07 max_error/tolerance=0.000219763 mismatches=0/384
+N5 Loss and output delta mean_us=5.9085
+  Metrics: PASS max_abs=0 max_error/tolerance=0 mismatches=0/2
+N6 Metrics mean_us=0.10387
+  dW3: PASS max_abs=0 max_error/tolerance=0 mismatches=0/640
+N7 dW3 mean_us=15.2705
+  db3: PASS max_abs=0 max_error/tolerance=0 mismatches=0/10
+N8 db3 mean_us=0.3654
+  dA2: PASS max_abs=2.98023e-08 max_error/tolerance=0.000407441 mismatches=0/2048
+N9 dA2 mean_us=17.7657
+  ReLU backward L2: PASS max_abs=0 max_error/tolerance=0 mismatches=0/2048
+N10 ReLU backward L2 mean_us=3.5457
+  dW2: PASS max_abs=0 max_error/tolerance=0 mismatches=0/8192
+N11 dW2 mean_us=64.2913
+  db2: PASS max_abs=0 max_error/tolerance=0 mismatches=0/64
+N12 db2 mean_us=2.02524
+  dA1: PASS max_abs=4.47035e-08 max_error/tolerance=0.000551585 mismatches=0/4096
+N13 dA1 mean_us=247.405
+  ReLU backward L1: PASS max_abs=0 max_error/tolerance=0 mismatches=0/4096
+N14 ReLU backward L1 mean_us=12.6793
+  dW1: PASS max_abs=0 max_error/tolerance=0 mismatches=0/100352
+N15 dW1 mean_us=727.135
+  db1: PASS max_abs=0 max_error/tolerance=0 mismatches=0/128
+N16 db1 mean_us=4.04154
+  SGD W1: PASS max_abs=0 max_error/tolerance=0 mismatches=0/100352
+N17 SGD W1 mean_us=58.7262
+  SGD b1: PASS max_abs=0 max_error/tolerance=0 mismatches=0/128
+N18 SGD b1 mean_us=0.08323
+  SGD W2: PASS max_abs=0 max_error/tolerance=0 mismatches=0/8192
+N19 SGD W2 mean_us=1.78727
+  SGD b2: PASS max_abs=0 max_error/tolerance=0 mismatches=0/64
+N20 SGD b2 mean_us=0.067225
+  SGD W3: PASS max_abs=0 max_error/tolerance=0 mismatches=0/640
+N21 SGD W3 mean_us=0.17831
+  SGD b3: PASS max_abs=0 max_error/tolerance=0 mismatches=0/10
+N22 SGD b3 mean_us=0.06066
+CPU profile overall: PASS

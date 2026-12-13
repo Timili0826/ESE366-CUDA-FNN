@@ -1,0 +1,8 @@
+Training 48000, validation 12000, test 10000 | 28x28
+Epoch 1/5 train_loss 0.5186 train_acc 91.44% val_loss 0.3542 val_acc 89.55% CPU 29.17s
+Epoch 2/5 train_loss 0.2426 train_acc 94.28% val_loss 0.2619 val_acc 92.60% CPU 29.16s
+Epoch 3/5 train_loss 0.1903 train_acc 95.43% val_loss 0.2197 val_acc 93.90% CPU 29.16s
+Epoch 4/5 train_loss 0.1574 train_acc 96.22% val_loss 0.1951 val_acc 94.37% CPU 29.16s
+Epoch 5/5 train_loss 0.1339 train_acc 96.62% val_loss 0.1760 val_acc 95.02% CPU 29.17s
+Test loss 0.1397 | test accuracy 95.89%
+Saved outputs/metrics.csv, outputs/predictions.csv, outputs/test_digits.pgm

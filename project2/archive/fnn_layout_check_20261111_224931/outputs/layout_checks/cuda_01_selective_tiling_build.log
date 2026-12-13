@@ -1,0 +1,9 @@
+make: Entering directory '/home/cad28107/ESE366/project2/fnn_layout_check_20261111_224931/cuda_01_selective_tiling'
+mkdir -p build
+cc -O2 -Wall -Wextra -std=c11 -I../cpu/include -c ../cpu/src/activation.c -o build/activation.o
+cc -O2 -Wall -Wextra -std=c11 -I../cpu/include -c ../cpu/src/dataset.c -o build/dataset.o
+cc -O2 -Wall -Wextra -std=c11 -I../cpu/include -c ../cpu/src/layer.c -o build/layer.o
+cc -O2 -Wall -Wextra -std=c11 -I../cpu/include -c ../cpu/src/loss.c -o build/loss.o
+cc -O2 -Wall -Wextra -std=c11 -I../cpu/include -c ../cpu/src/network.c -o build/network.o
+nvcc -O2 -lineinfo -std=c++14 -arch=sm_87 -I../cpu/include -Xcompiler=-Wall,-Wextra fnn_cuda_opt1.cu build/activation.o build/dataset.o build/layer.o build/loss.o build/network.o -o fnn_cuda_opt1 -lm
+make: Leaving directory '/home/cad28107/ESE366/project2/fnn_layout_check_20261111_224931/cuda_01_selective_tiling'

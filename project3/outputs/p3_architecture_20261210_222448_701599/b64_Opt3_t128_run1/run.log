@@ -1,0 +1,21 @@
+GPU: Orin | CC 8.7 | SMs 8
+Training 48000, validation 12000, test 10000 | 28x28 | architecture 784-128-64-10
+FP32; SGD lr=0.01; batch=64; seed=39; 1-D threads/block=128
+Unfused GEMM policy=targeted; forward fusion=on
+Kernels/training batch=22; kernels/evaluation batch=6
+Tiled kernel configuration: tile=16; block=(16,16), 256 threads; static shared/block=2176 bytes
+Targeted rule: transpose_B && M>=tile && N>=128 && K>=tile.
+For this network, only dA1 uses tiling when the shape meets the rule.
+Forward: scalar GEMM+bias+activation in one kernel/layer, shared/block=0 bytes.
+dW1: dw1_register2; outputs/thread=2; threads/block=128; grid blocks=392; explicit shared/block=0 bytes.
+Epoch 1/5 online_train_loss 1.0351 train_acc 87.63% val_loss 0.5291 val_acc 85.50% train_GPU 324.53ms eval_wall 0.19s epoch_wall 0.51s
+Epoch 2/5 online_train_loss 0.3894 train_acc 90.59% val_loss 0.4009 val_acc 88.50% train_GPU 316.16ms eval_wall 0.19s epoch_wall 0.50s
+Epoch 3/5 online_train_loss 0.3150 train_acc 91.71% val_loss 0.3541 val_acc 89.88% train_GPU 316.24ms eval_wall 0.19s epoch_wall 0.50s
+Epoch 4/5 online_train_loss 0.2799 train_acc 92.49% val_loss 0.3285 val_acc 90.61% train_GPU 316.24ms eval_wall 0.19s epoch_wall 0.50s
+Epoch 5/5 online_train_loss 0.2562 train_acc 93.18% val_loss 0.3055 val_acc 91.44% train_GPU 316.33ms eval_wall 0.19s epoch_wall 0.51s
+Test loss 0.2504 | test accuracy 92.94%
+Train + epoch evaluations wall: 2.53s
+Final test wall: 0.03s
+Total wall before cleanup (includes loading/setup/warm-up/export): 2.86s
+Saved results under /home/CAD09/ESE366/project2/ESE_366_PSoC_Labs/FNN/outputs/p3_architecture_20261210_222448_701599/b64_Opt3_t128_run1/metrics
+This version does not yet save model weights or resume training.
