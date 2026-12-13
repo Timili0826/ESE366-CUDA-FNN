@@ -1,40 +1,26 @@
-# Project 3 · CPU/GPU 节点分配实验
+# Project 3 · Hardware–software codesign of an optimized CUDA FNN
 
-原始工程在压缩包的 `project2/ESE_366_PSoC_Labs/FNN/`。顶层 `project3/a.cu` 仅包含一行 hello，已按要求排除。
+The experiment uses measured CPU node costs and GPU traces to partition the Project 2 training graph. The selected hybrid places N02 (first-layer forward pass), N15 (first-layer weight gradient) and N17 (first-layer weight update) on the GPU. The report describes the cost model, simulated annealing, control experiments and limitations. The archived source includes the selected mapping and its validation harness. A standalone search implementation was absent from the supplied archive. [Read the report](ESE366_Project_3.pdf)
 
-| 归档内容 | 当前用途或位置 |
+## Reproduce the experiments
+
+Run these commands from the project3 directory. Training uses the shared dataset in ../data/mnist. The original CPU and hybrid comparisons use three five-epoch runs with batch size 32 and learning rate 0.01.
+
+| Command | Purpose |
 |---|---|
-| FNN/main.c | cpu_reference/main.c，保留原实验的计时插入点，链接 ../project2/cpu 的头文件和实现 |
-| FNN/cuda_opt3/sa_validation | sa_validation，读取 ../project2/cuda_03_register_reuse/fnn_cuda_opt3.cu 生成 hybrid |
-| FNN/cuda_opt3/run_cpu_profile.sh | run_cpu_profile.sh，测量各节点的 CPU 开销 |
-| FNN 根目录实验脚本 | 本目录的 CPU 对照、资源 profiling、batch 和 threads 扫描、阈值分析入口 |
-| FNN/outputs/p3_* | outputs/ 下保留原始目录名、日志、指标、生成源码及 profiler 数据 |
-| 顶层 profiling | profiling/ 下的独立 CUDA 设备、内存访问及向量加法测量 |
-| 各旧工作副本的 Project 2 结果 | ../project2/archive/ 按来源保存 |
+| `python3 analyze_accuracy_targets.py` | Recompute time to validation-accuracy thresholds from archived metrics |
+| `bash run_cpu_reference.sh` | Build the timed CPU driver against the Project 2 C implementation and run the CPU comparison |
+| `bash sa_validation/run_selected.sh` | Generate the hybrid from Project 2 Opt3, check numerical agreement and train on Jetson |
+| `python3 run_matrix_sizes.py` | Compare batch sizes after building and running the CPU and hybrid experiments |
+| `python3 run_architecture.py` | Sweep GPU threads per block for Opt3 and the hybrid |
+| `bash run_cpu_profile.sh` | Measure per-node CPU costs |
+| `bash run_resource_profile.sh` | Collect GPU resource measurements using Nsight Compute on Jetson |
 
-归档提供了 CPU 节点测量、GPU trace、对照组和 SA 选定的映射。hybrid 在 GPU 上计算 N02、N15、N17，其余训练节点在 CPU 上计算，评估沿用 Opt3。归档中未找到独立的 cost function 或 simulated annealing 搜索程序；重跑搜索需要补充原始实现及参数。
+The CPU reference, hybrid and CPU node profiling shell scripts accept `--build-only`. This writes build products to a temporary directory. CUDA builds default to sm_87.
 
-## 运行
+## Files and results
 
-从本目录执行。CPU reference 和 hybrid 的正式训练均使用原脚本中的 5 epochs、学习率 0.01、batch 32、3 次重复。项目运行需要共享的 ../data/mnist。CUDA 默认面向 sm_87。
-
-```sh
-# CPU，保留原实验计时方式
-bash run_cpu_reference.sh
-
-# Jetson，生成并校验选定的 hybrid，再训练
-bash sa_validation/run_selected.sh
-
-# 在两种正式训练完成后扫描 batch、线程数
-python3 run_matrix_sizes.py
-python3 run_architecture.py
-
-# 节点与设备性能测量（资源采集需要 Nsight Compute 权限）
-bash run_cpu_profile.sh
-bash run_resource_profile.sh
-
-# 读取历史或新生成的结果，每次创建新的时间戳目录
-python3 analyze_accuracy_targets.py
-```
-
-CPU、hybrid 和节点 profiling 的 shell 入口支持 `--build-only`，编译产物输出到临时目录。归档中的 Jetson 可执行文件仅作实验记录；运行扫描前应先在目标设备重新构建并完成正式训练。归档日志和校验文件中的旧路径保留原样。
+- `cpu_reference/` preserves the original timing driver's source. It uses headers and implementations from `../project2/cpu/`.
+- `sa_validation/` generates and validates the hybrid using `../project2/cuda_03_register_reuse/`.
+- `outputs/` preserves the original experiment directories, generated source, metrics, traces and logs. Rebuild the executables on the target device before running new sweeps.
+- `profiling/` contains standalone device, memory-access and vector-add measurements. Historical logs and checksums retain their original paths.
